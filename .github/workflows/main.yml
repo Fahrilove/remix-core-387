@@ -10,6 +10,7 @@ on:
         default: 'ubuntu-latest'
         options:
           - windows-latest
+          - windows-winrust
           - windows-2025
           - windows-2022
           - tiny11
@@ -23,6 +24,7 @@ on:
           - macos-26
           - macos-15-intel
           - macos-latest
+          - game-cxw-26.3
           - minecraft-1.21.11
           - minecraft-1.21.10
           - minecraft-1.21.9
@@ -53,7 +55,7 @@ on:
 
 jobs:
   deploy-workspace:
-    runs-on: ${{ ((github.event.inputs.osChoice || 'ubuntu-latest') == 'tiny11' && 'ubuntu-22.04') || (((github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'ubuntu-latest') }}
+    runs-on: ${{ ((github.event.inputs.osChoice || 'ubuntu-latest') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'ubuntu-latest') == 'windows-winrust' && 'windows-latest') || (((github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'ubuntu-latest') }}
     timeout-minutes: 360
 
     steps:
